@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forward传值测试结果</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .info-card h2 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .info-item {
+            margin: 12px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #667eea;
+            min-width: 120px;
+            font-size: 1.1em;
+        }
+
+        .info-value {
+            color: #333;
+            font-size: 1.1em;
+            flex: 1;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .hobbies-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .hobbies-list li {
+            background: linear-gradient(90deg, #fa709a 0%, #fee140 100%);
+            margin: 8px 0;
+            padding: 12px 20px;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            display: inline-block;
+            margin-right: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .success-badge {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            margin-top: 20px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(56, 239, 125, 0.4);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .back-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .icon {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ Forward传值测试成功 ✨</h1>
+
+        <!-- 基本数据 -->
+        <div class="info-card">
+            <h2><span class="icon">📝</span>基本信息</h2>
+            <div class="info-item">
+                <span class="info-label">用户名称:</span>
+                <span class="info-value"><span class="highlight" th:text="${userName}">默认名称</span></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">用户年龄:</span>
+                <span class="info-value"><span class="highlight" th:text="${userAge}">0</span> 岁</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">数据来源:</span>
+                <span class="info-value" th:text="${source}">未知</span>
+            </div>
+        </div>
+
+        <!-- 用户对象信息 -->
+        <div class="info-card" th:if="${userInfo != null}">
+            <h2><span class="icon">👤</span>用户详细信息（对象传递）</h2>
+            <div class="info-item">
+                <span class="info-label">姓名:</span>
+                <span class="info-value" th:text="${userInfo.name}">N/A</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">年龄:</span>
+                <span class="info-value" th:text="${userInfo.age}">N/A</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">城市:</span>
+                <span class="info-value" th:text="${userInfo.city}">N/A</span>
+            </div>
+        </div>
+
+        <!-- 爱好列表 -->
+        <div class="info-card" th:if="${hobbies != null}">
+            <h2><span class="icon">🎯</span>兴趣爱好（集合传递）</h2>
+            <ul class="hobbies-list">
+                <li th:each="hobby : ${hobbies}" th:text="${hobby}">爱好项</li>
+            </ul>
+        </div>
+
+        <!-- 时间信息 -->
+        <div class="info-card">
+            <h2><span class="icon">⏰</span>请求时间</h2>
+            <div class="info-item">
+                <span class="info-label">当前时间:</span>
+                <span class="info-value" th:text="${currentTime}">加载中...</span>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <span class="success-badge">✅ Forward传值完全成功！</span>
+        </div>
+
+        <a href="/forward-test?name=李四&age=30" class="back-link">
+            🔄 使用不同参数再次测试
+        </a>
+    </div>
+</body>
+</html>
